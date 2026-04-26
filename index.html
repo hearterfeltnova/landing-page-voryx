@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORYX | L'innovation logicielle sans frontières</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --text-muted: #888888;
+            --v-bg-color: #0a0a0a;
+            --glass-bg: rgba(20, 20, 20, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background giant V */
+        .bg-v {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bg-v svg {
+            width: 150vw;
+            height: 150vh;
+            max-width: 2000px;
+        }
+
+        /* Intro & Header */
+        #header {
+            position: fixed;
+            top: 50vh;
+            left: 50vw;
+            transform: translate(-50%, -50%) scale(2.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: top 1s cubic-bezier(0.77, 0, 0.175, 1),
+                        left 1s cubic-bezier(0.77, 0, 0.175, 1),
+                        transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #header.scrolled {
+            top: 30px;
+            left: 4%;
+            transform: translate(0, 0) scale(1);
+        }
+
+        .logo-v {
+            height: 120px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Main Content */
+        main {
+            opacity: 0;
+            transition: opacity 1s ease 1.5s; /* Show after intro */
+            padding-top: 20vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: calc(100vh - 100px); /* Leave room for footer */
+        }
+
+        main.visible {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            max-width: 900px;
+            padding: 50px 20px;
+            margin-bottom: 80px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 5%;
+            margin-bottom: 120px;
+        }
+
+        .app-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .app-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            background: rgba(30, 30, 30, 0.5);
+        }
+
+        .app-card:hover::before {
+            opacity: 1;
+        }
+
+        .app-card h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .app-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .app-card a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--transition);
+            margin-top: auto;
+            opacity: 0.8;
+        }
+
+        .app-card a:hover {
+            opacity: 1;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            padding: 60px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            background: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #666666;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-divider {
+            width: 1px;
+            height: 12px;
+            background: #2a2a2a;
+            align-self: center;
+        }
+
+        .copyright {
+            color: #333333;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* Anti-gravity reveal class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Utility Suite ── */
+        .utility-section {
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 5%;
+            margin-bottom: 120px;
+        }
+
+        .utility-section-title {
+            text-align: center;
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .utility-section-sub {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            font-weight: 300;
+            margin-bottom: 50px;
+        }
+
+        .utility-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .utility-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .utility-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #fff;
+        }
+
+        .utility-card textarea {
+            width: 100%;
+            min-height: 120px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px;
+            color: #ddd;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            padding: 12px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .utility-card textarea:focus {
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .utility-card textarea::placeholder {
+            color: #444;
+        }
+
+        .utility-btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .u-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 7px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .u-btn:hover {
+            background: rgba(255,255,255,0.13);
+            border-color: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+
+        .u-btn.primary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .u-btn.primary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .u-btn.copy-btn {
+            margin-left: auto;
+        }
+
+        .u-btn.copied {
+            color: #7fff9a;
+            border-color: rgba(127,255,154,0.3);
+            background: rgba(127,255,154,0.07);
+        }
+
+        .utility-stats {
+            color: #555;
+            font-size: 0.8rem;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+            min-height: 18px;
+        }
+
+        .utility-stats span {
+            color: #888;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #header {
+                transform: translate(-50%, -50%) scale(1.4);
+            }
+            #header.scrolled {
+                top: 20px;
+                left: 15px;
+            }
+            .logo-v {
+                height: 80px;
+            }
+            .hero {
+                padding: 30px 20px;
+            }
+            main {
+                padding-top: 15vh;
+            }
+            .footer-links {
+                gap: 20px;
+            }
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Converter Tool ── */
+        .converter-section {
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 5%;
+            margin-bottom: 120px;
+        }
+
+        .converter-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .converter-header {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .converter-header h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.3px;
+        }
+
+        .converter-header p {
+            font-size: 0.82rem;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .drop-zone {
+            border: 1.5px dashed rgba(255,255,255,0.18);
+            border-radius: 14px;
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s ease, background 0.3s ease;
+            position: relative;
+        }
+
+        .drop-zone.dragover {
+            border-color: rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .drop-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .drop-zone-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .drop-zone-label {
+            color: #555;
+            font-size: 0.88rem;
+            font-weight: 300;
+        }
+
+        .drop-zone-label strong {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .converter-file-name {
+            font-size: 0.82rem;
+            color: #666;
+            letter-spacing: 0.2px;
+            min-height: 18px;
+        }
+
+        /* Progress bar */
+        .converter-progress-wrap {
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .converter-progress-wrap.visible {
+            opacity: 1;
+        }
+
+        .converter-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: width 0.05s linear;
+        }
+
+        /* Action buttons */
+        .converter-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .c-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #ccc;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 9px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+            display: none;
+        }
+
+        .c-btn.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .c-btn:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        .c-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .converter-output {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            padding: 16px;
+            color: #aaa;
+            font-size: 0.83rem;
+            line-height: 1.7;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            display: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .converter-output.visible {
+            display: block;
+        }
+
+        /* Lecteur Intégré */
+        .converter-viewer {
+            width: 100%;
+            height: 0;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            margin-top: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .converter-viewer.visible {
+            height: 350px;
+            margin-bottom: 20px;
+        }
+
+        .viewer-pdf {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: invert(0.9) hue-rotate(180deg); /* Style sombre pour le lecteur PDF */
+        }
+
+        .viewer-text {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            color: #ccc;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: #333 transparent;
+        }
+
+        .viewer-text::-webkit-scrollbar { width: 6px; }
+        .viewer-text::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+
+    </style>
+    <!-- CDN Libraries (client-side only) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script>
+</head>
+<body>
+
+    <!-- Giant Background V -->
+    <div class="bg-v">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+            <path d="M 5 10 L 50 90 L 95 10" fill="none" stroke="var(--v-bg-color)" stroke-width="0.8" stroke-linejoin="miter"/>
+            <path d="M 20 10 L 50 65 L 80 10" fill="none" stroke="var(--v-bg-color)" stroke-width="0.4" stroke-linejoin="miter"/>
+            <path d="M 35 10 L 50 40 L 65 10" fill="none" stroke="var(--v-bg-color)" stroke-width="0.2" stroke-linejoin="miter"/>
+        </svg>
+    </div>
+
+    <!-- Header / Intro Logo -->
+    <header id="header">
+        <img class="logo-v" src="Logo VoryX.png" alt="VORYX Logo">
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero reveal">
+            <h1>Voryx. L'innovation logicielle sans frontières.</h1>
+            <p>Conception d'applications de pointe et respect absolu de la propriété intellectuelle.</p>
+        </section>
+
+        <!-- Applications Grid -->
+        <section class="app-grid">
+            <div class="app-card reveal">
+                <div>
+                    <h3>Nova AI</h3>
+                    <p>Plateforme d'analyse prédictive nouvelle génération pour optimiser les décisions stratégiques en temps réel.</p>
+                </div>
+                <a href="#">En savoir plus &rarr;</a>
+            </div>
+
+            <div class="app-card reveal" style="transition-delay: 0.15s;">
+                <div>
+                    <h3>V-Shield</h3>
+                    <p>Système de sécurité et de cryptage de bout en bout protégeant les données sensibles avec une architecture inviolable.</p>
+                </div>
+                <a href="#">En savoir plus &rarr;</a>
+            </div>
+
+            <div class="app-card reveal" style="transition-delay: 0.3s;">
+                <div>
+                    <h3>Nexus Flow</h3>
+                    <p>Solution d'automatisation des processus métiers permettant une intégration fluide et une productivité décuplée.</p>
+                </div>
+                <a href="#">En savoir plus &rarr;</a>
+            </div>
+        </section>
+
+        <!-- Utility Suite -->
+        <div class="utility-section reveal">
+            <h2 class="utility-section-title">Utility Suite</h2>
+            <p class="utility-section-sub">Des outils texte légers, directs, toujours disponibles.</p>
+
+            <div class="utility-grid">
+
+                <!-- Nettoyeur de Texte -->
+                <div class="utility-card">
+                    <h4>🧹 Nettoyeur de Texte</h4>
+                    <textarea id="cleaner-input" placeholder="Collez votre texte ici…"></textarea>
+                    <div class="utility-btn-row">
+                        <button class="u-btn primary" onclick="cleanText()">Nettoyer</button>
+                        <button class="u-btn copy-btn" id="copy-cleaner" onclick="copyText('cleaner-input','copy-cleaner')">Copier</button>
+                    </div>
+                </div>
+
+                <!-- Convertisseur de Casse -->
+                <div class="utility-card">
+                    <h4>🔡 Convertisseur de Casse</h4>
+                    <textarea id="case-input" placeholder="Tapez ou collez votre texte…"></textarea>
+                    <div class="utility-btn-row">
+                        <button class="u-btn" onclick="convertCase('upper')">MAJ</button>
+                        <button class="u-btn" onclick="convertCase('lower')">min</button>
+                        <button class="u-btn" onclick="convertCase('title')">Titre</button>
+                        <button class="u-btn copy-btn" id="copy-case" onclick="copyText('case-input','copy-case')">Copier</button>
+                    </div>
+                </div>
+
+                <!-- Analyseur -->
+                <div class="utility-card">
+                    <h4>📊 Analyseur</h4>
+                    <textarea id="analyzer-input" placeholder="Tapez ou collez votre texte…" oninput="analyzeText()"></textarea>
+                    <div class="utility-stats" id="analyzer-stats">— mots &nbsp;·&nbsp; — min de lecture</div>
+                    <div class="utility-btn-row">
+                        <button class="u-btn copy-btn" id="copy-analyzer" onclick="copyText('analyzer-input','copy-analyzer')">Copier</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Convertisseur Intelligent -->
+        <div class="converter-section reveal">
+            <div class="converter-card">
+                <div class="converter-header">
+                    <h4>⚡ Convertisseur Intelligent</h4>
+                    <p>Déposez un fichier — l'outil détecte et génère automatiquement les formats disponibles en téléchargement.</p>
+                </div>
+
+                <!-- Drop Zone -->
+                <div class="drop-zone" id="drop-zone">
+                    <input type="file" id="conv-file-input" accept=".pdf,.docx,.txt" onchange="handleConvFile(this.files[0])">
+                    <span class="drop-zone-icon">📂</span>
+                    <div class="drop-zone-label">
+                        <strong>Glissez un fichier ici</strong> ou cliquez pour parcourir<br>
+                        <span style="font-size:0.78rem;color:#3a3a3a;margin-top:6px;display:block;">PDF • DOCX • TXT</span>
+                    </div>
+                </div>
+
+                <div class="converter-file-name" id="conv-file-name"></div>
+
+                <!-- Status -->
+                <div class="converter-status" id="conv-status"></div>
+
+                <!-- Progress Bar -->
+                <div class="converter-progress-wrap" id="conv-progress-wrap">
+                    <div class="converter-progress-bar" id="conv-progress-bar"></div>
+                </div>
+
+                <!-- Lecteur Intégré -->
+                <div class="converter-viewer" id="conv-viewer">
+                    <div id="viewer-content" style="height:100%;"></div>
+                </div>
+
+                <!-- Download Buttons (shown after processing) -->
+                <div class="converter-actions">
+                    <button class="c-btn" id="btn-dl-pdf"     onclick="dlAsPdf()"    >📄 Télécharger en PDF</button>
+                    <button class="c-btn" id="btn-dl-docx"    onclick="dlAsDocx()"   >📝 Télécharger en DOCX</button>
+                    <button class="c-btn" id="btn-dl-txt"     onclick="dlAsTxt()"    >📄 Télécharger en TXT</button>
+                    <button class="c-btn" id="btn-preview"    onclick="previewDoc()" style="border-color:rgba(255,255,255,0.15);">📄 Prévisualiser &amp; Imprimer</button>
+                </div>
+
+                <!-- Privacy Notice -->
+                <div class="converter-privacy">
+                    🔒 <span>Traitement local sécurisé. Vos documents ne quittent jamais votre ordinateur.</span> Propriété de Voryx.
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="reveal">
+        <div class="footer-links">
+            <a href="cgu.pdf" target="_blank" rel="noopener noreferrer">Conditions Générales</a>
+            <span class="footer-divider"></span>
+            <a href="confidentialite.pdf" target="_blank" rel="noopener noreferrer">Politique de Confidentialité</a>
+            <span class="footer-divider"></span>
+            <a href="cluf.pdf" target="_blank" rel="noopener noreferrer">CLUF</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 VORYX. Droits Internationaux Réservés.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('header');
+            const mainContent = document.getElementById('main-content');
+            
+            // Animation Sequence
+            setTimeout(() => {
+                header.classList.add('scrolled');
+                mainContent.classList.add('visible');
+                
+                // Trigger initial reveal for elements in viewport
+                setTimeout(reveal, 500);
+            }, 1500);
+
+            // Anti-gravity reveal on scroll
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    var elementVisible = 50; // Threshold before revealing
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+
+            window.addEventListener("scroll", reveal);
+
+            // ── Utility Suite Logic ──
+
+            // Nettoyeur
+            window.cleanText = function() {
+                const ta = document.getElementById('cleaner-input');
+                let v = ta.value;
+                v = v.replace(/[ \t]+/g, ' ');
+                v = v.replace(/\n{3,}/g, '\n\n');
+                v = v.trim();
+                ta.value = v;
+            };
+
+            // Convertisseur de casse
+            window.convertCase = function(mode) {
+                const ta = document.getElementById('case-input');
+                if (mode === 'upper')  ta.value = ta.value.toUpperCase();
+                if (mode === 'lower')  ta.value = ta.value.toLowerCase();
+                if (mode === 'title')  ta.value = ta.value.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+            };
+
+            // Analyseur
+            window.analyzeText = function() {
+                const text  = document.getElementById('analyzer-input').value.trim();
+                const words = text === '' ? 0 : text.split(/\s+/).length;
+                const mins  = Math.ceil(words / 200);
+                const stats = document.getElementById('analyzer-stats');
+                stats.innerHTML = `<span>${words}</span> mot${words !== 1 ? 's' : ''} &nbsp;·&nbsp; <span>${mins}</span> min de lecture`;
+            };
+
+            // Copier avec notification
+            window.copyText = function(inputId, btnId) {
+                const text = document.getElementById(inputId).value;
+                if (!text) return;
+                navigator.clipboard.writeText(text).then(() => {
+                    const btn = document.getElementById(btnId);
+                    btn.textContent = 'Copié !';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = 'Copier';
+                        btn.classList.remove('copied');
+                    }, 2000);
+                });
+            };
+
+            // ── Convertisseur Intelligent (v2 — téléchargement direct) ──
+
+            let convFile = null;
+            let convText  = '';  // texte extrait du fichier source
+
+            // Helpers
+            function convBaseName() {
+                return convFile ? convFile.name.replace(/\.[^.]+$/, '') : 'document';
+            }
+            function setStatus(msg, ok) {
+                const el = document.getElementById('conv-status');
+                el.textContent = msg;
+                el.style.color = ok ? '#6dff9a' : '#888';
+            }
+            function showDlBtns(ids) {
+                ['btn-dl-pdf','btn-dl-docx','btn-dl-txt'].forEach(id => {
+                    const btn = document.getElementById(id);
+                    ids.includes(id) ? btn.classList.add('visible') : btn.classList.remove('visible');
+                });
+                // Show preview button as soon as any format is ready
+                const hasAny = ids.length > 0;
+                document.getElementById('btn-preview').classList.toggle('visible', hasAny);
+            }
+            function triggerDownload(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a   = document.createElement('a');
+                a.href = url; a.download = filename;
+                document.body.appendChild(a); a.click();
+                setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+            }
+
+            // Animate progress bar
+            function runProgress(durationMs, onDone) {
+                const wrap = document.getElementById('conv-progress-wrap');
+                const bar  = document.getElementById('conv-progress-bar');
+                wrap.classList.add('visible');
+                bar.style.width = '0%';
+                let step = 0; const steps = 60;
+                const timer = setInterval(() => {
+                    step++;
+                    bar.style.width = (step / steps * 100) + '%';
+                    if (step >= steps) {
+                        clearInterval(timer);
+                        setTimeout(() => { wrap.classList.remove('visible'); bar.style.width='0%'; if(onDone) onDone(); }, 300);
+                    }
+                }, durationMs / steps);
+            }
+
+            // Drag & drop
+            const dropZone = document.getElementById('drop-zone');
+            dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+            dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+            dropZone.addEventListener('drop', e => {
+                e.preventDefault(); dropZone.classList.remove('dragover');
+                if (e.dataTransfer.files[0]) handleConvFile(e.dataTransfer.files[0]);
+            });
+
+            window.handleConvFile = function(file) {
+                if (!file) return;
+                convFile = file; convText = '';
+                const ext = file.name.split('.').pop().toLowerCase();
+                document.getElementById('conv-file-name').textContent = '📎 ' + file.name;
+                
+                // Reset viewer
+                const viewer = document.getElementById('conv-viewer');
+                const vContent = document.getElementById('viewer-content');
+                viewer.classList.remove('visible');
+                vContent.innerHTML = '';
+
+                showDlBtns([]);
+                setStatus('Analyse en cours…', false);
+
+                if (ext === 'txt') {
+                    const r = new FileReader();
+                    r.onload = e => {
+                        convText = e.target.result;
+                        setStatus('Prêt — choisissez un format à télécharger.', true);
+                        showDlBtns(['btn-dl-pdf', 'btn-dl-docx']);
+                        
+                        // Show in viewer
+                        vContent.innerHTML = `<div class="viewer-text">${convText}</div>`;
+                        viewer.classList.add('visible');
+                    };
+                    r.readAsText(file, 'UTF-8');
+
+                } else if (ext === 'docx') {
+                    const r = new FileReader();
+                    r.onerror = () => setStatus('Impossible de lire le fichier.', false);
+                    r.onload = e => {
+                        JSZip.loadAsync(e.target.result)
+                            .then(zip => {
+                                const xmlFile = zip.file('word/document.xml');
+                                if (!xmlFile) throw new Error('Fichier word/document.xml introuvable dans le DOCX.');
+                                return xmlFile.async('string');
+                            })
+                            .then(xmlStr => {
+                                const NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+                                const parser = new DOMParser();
+                                const xmlDoc = parser.parseFromString(xmlStr, 'application/xml');
+
+                                // Extract paragraphs preserving line breaks
+                                const paras = xmlDoc.getElementsByTagNameNS(NS, 'p');
+                                const lines = [];
+                                for (let i = 0; i < paras.length; i++) {
+                                    const tNodes = paras[i].getElementsByTagNameNS(NS, 't');
+                                    let line = '';
+                                    for (let j = 0; j < tNodes.length; j++) {
+                                        line += tNodes[j].textContent;
+                                    }
+                                    lines.push(line);
+                                }
+                                convText = lines.join('\n').trim();
+
+                                if (!convText) {
+                                    // Fallback: grab all w:t text concatenated
+                                    const allT = xmlDoc.getElementsByTagNameNS(NS, 't');
+                                    const parts = [];
+                                    for (let i = 0; i < allT.length; i++) parts.push(allT[i].textContent);
+                                    convText = parts.join(' ').trim();
+                                }
+
+                                if (!convText) {
+                                    setStatus('Aucun texte trouvé — le document est peut-être protégé ou vide.', false);
+                                    return;
+                                }
+                                setStatus('Prêt — choisissez un format à télécharger.', true);
+                                showDlBtns(['btn-dl-pdf', 'btn-dl-txt']);
+
+                                // Show in viewer
+                                vContent.innerHTML = `<div class="viewer-text">${convText}</div>`;
+                                viewer.classList.add('visible');
+                            })
+                            .catch(err => setStatus('Erreur : ' + (err.message || err), false));
+                    };
+                    r.readAsArrayBuffer(file);
+
+                } else if (ext === 'pdf') {
+                    const r = new FileReader();
+                    r.onload = e => {
+                        // PDF Viewer via Blob URL
+                        const blob = new Blob([e.target.result], { type: 'application/pdf' });
+                        const url = URL.createObjectURL(blob);
+                        vContent.innerHTML = `<iframe src="${url}" class="viewer-pdf"></iframe>`;
+                        viewer.classList.add('visible');
+
+                        const bytes = new Uint8Array(e.target.result);
+                        let raw = '';
+                        for (let i = 0; i < bytes.length; i++) {
+                            const c = bytes[i];
+                            if (c >= 32 && c < 127) raw += String.fromCharCode(c);
+                            else if (c === 10 || c === 13) raw += '\n';
+                        }
+                        convText = raw.split('\n').map(l => l.trim()).filter(l => l.length > 3).join('\n');
+                        if (!convText) convText = '(Contenu complexe extrait — téléchargez pour voir le rendu exact.)';
+                        setStatus('Prêt — choisissez un format à télécharger.', true);
+                        showDlBtns(['btn-dl-txt', 'btn-dl-docx']);
+                    };
+                    r.readAsArrayBuffer(file);
+
+                } else {
+                    setStatus('Format non supporté. Utilisez PDF, DOCX ou TXT.', false);
+                }
+            };
+
+            // —— Download as PDF ——
+            window.dlAsPdf = function() {
+                if (!convText) return;
+                const btn = document.getElementById('btn-dl-pdf');
+                btn.disabled = true;
+                runProgress(900, () => {
+                    try {
+                        const { jsPDF } = window.jspdf;
+                        const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+                        const lines = doc.splitTextToSize(convText, 180);
+                        let y = 15;
+                        lines.forEach(line => {
+                            if (y > 280) { doc.addPage(); y = 15; }
+                            doc.text(line, 15, y); y += 7;
+                        });
+                        doc.save(convBaseName() + '_voryx.pdf');
+                    } catch(e) { setStatus('Erreur jsPDF : ' + e.message, false); }
+                    btn.disabled = false;
+                });
+            };
+
+            // —— Download as DOCX ——
+            window.dlAsDocx = function() {
+                if (!convText) return;
+                const btn = document.getElementById('btn-dl-docx');
+                btn.disabled = true;
+                runProgress(800, () => {
+                    try {
+                        // Build minimal HTML for html-docx-js
+                        const escaped = convText
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;');
+                        const paras = escaped.split('\n')
+                            .map(l => `<p>${l || '&nbsp;'}</p>`)
+                            .join('');
+                        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="font-family:Arial,sans-serif;font-size:11pt;">${paras}</body></html>`;
+                        const blob = htmlDocx.asBlob(html);
+                        triggerDownload(blob, convBaseName() + '_voryx.docx');
+                        setStatus('Fichier DOCX téléchargé !', true);
+                    } catch(e) {
+                        setStatus('Erreur DOCX : ' + e.message, false);
+                    }
+                    btn.disabled = false;
+                });
+            };
+
+            // —— Download as TXT ——
+            window.dlAsTxt = function() {
+                if (!convText) return;
+                const btn = document.getElementById('btn-dl-txt');
+                btn.disabled = true;
+                runProgress(500, () => {
+                    const blob = new Blob([convText], { type: 'text/plain;charset=utf-8' });
+                    triggerDownload(blob, convBaseName() + '_voryx.txt');
+                    btn.disabled = false;
+                });
+            };
+            // —— Preview & Print (no Word needed) ——
+            window.previewDoc = function() {
+                if (!convText) return;
+                const escaped = convText
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+                const paras = escaped.split('\n')
+                    .map(l => `<p>${l || '&nbsp;'}</p>`)
+                    .join('');
+                const name = convBaseName();
+                const win = window.open('', '_blank');
+                win.document.write(`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>${name} — Voryx Preview</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; font-size: 11pt; color: #111;
+           max-width: 800px; margin: 0 auto; padding: 40px 60px; line-height: 1.7; }
+    p { margin-bottom: 0.6em; }
+    #print-bar { position: fixed; top: 0; left: 0; right: 0;
+                 background: #000; color: #fff; padding: 10px 20px;
+                 display: flex; align-items: center; justify-content: space-between;
+                 font-family: 'Inter', Arial, sans-serif; font-size: 13px; z-index: 999; }
+    #print-bar span { opacity: 0.6; font-size: 11px; }
+    #print-bar button { background: #fff; color: #000; border: none;
+                        padding: 7px 18px; border-radius: 6px;
+                        font-size: 13px; cursor: pointer; font-weight: 600; }
+    #print-bar button:hover { background: #e0e0e0; }
+    #content { margin-top: 60px; }
+    @media print {
+      #print-bar { display: none; }
+      #content { margin-top: 0; }
+      body { padding: 20px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="print-bar">
+    <div>
+      <strong>VORYX</strong> &nbsp;—&nbsp; ${name}
+      <span style="margin-left:16px;">Ctrl+P pour imprimer ou enregistrer en PDF</span>
+    </div>
+    <button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  </div>
+  <div id="content">${paras}</div>
+</body></html>`);
+                win.document.close();
+            };
+
+        });
+    </script>
+</body>
+</html>
